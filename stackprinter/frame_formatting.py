@@ -208,7 +208,7 @@ class FrameFormatter():
                 source_lines = range(minl, maxl + 1)
             elif self.lines > 1 or self.lines_after > 0:
                 start = max(lineno - (self.lines - 1), 0)
-                stop = lineno + self.lines_after
+                stop = lineno + self.lines_after - 1
                 start = max(start, minl)
                 stop = min(stop, maxl)
                 source_lines = list(range(start, stop + 1))
@@ -217,8 +217,6 @@ class FrameFormatter():
                 source_lines = sorted(set(source_lines) | set(fi.head_lns))
 
         if source_lines:
-            # Report a bit more info about a weird class of bug
-            # that I can't reproduce locally.
             if not set(source_lines).issubset(fi.source_map.keys()):
                 debug_vals = [source_lines, fi.head_lns, fi.source_map.keys()]
                 info = ', '.join(str(p) for p in debug_vals)
@@ -234,8 +232,6 @@ class FrameFormatter():
                 val_lines = source_lines
             elif self.show_vals == 'line':
                 val_lines = [lineno] if source_lines else []
-
-            # TODO refactor the whole blacklistling mechanism below:
 
             def hide(name):
                 value = fi.assignments[name]
