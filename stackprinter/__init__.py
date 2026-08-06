@@ -19,7 +19,7 @@ def _guess_thing(f):
         if thing is None:
             thing = sys.exc_info()
             if thing == (None, None, None):
-                thing = sys._getframe(1)
+                thing = sys._getframe(2)
         return f(thing, *args, **kwargs)
     return show_or_format
 
