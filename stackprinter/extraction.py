@@ -125,17 +125,12 @@ def get_source(frame):
         location of lines[0] in the original source file
     """
 
-    # TODO find out what's faster: Allowing inspect's getsourcelines
-    # to tokenize the whole file to find the surrounding code block,
-    # or getting the whole file quickly via linecache & feeding all
-    # of it to our own instance of tokenize, then clipping to
-    # desired context afterwards.
-
     if frame.f_code.co_name in NON_FUNCTION_SCOPES:
         lines, _ = inspect.findsource(frame)
         startline = 1
     else:
         lines, startline = inspect.getsourcelines(frame)
+        startline += 1
 
     return lines, startline
 
