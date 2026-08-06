@@ -9,16 +9,11 @@ from stackprinter.tracing import TracePrinter, trace
 
 
 def _guess_thing(f):
-    """ default to the current exception or current stack frame"""
-
-    # the only reason this happens up here is to keep sys._getframe at the same
-    # call depth relative to an invocation of `show` or `format`, even when
-    # `format` is called _by_ `show`.
     @wraps(f)
     def show_or_format(thing=None, *args, **kwargs):
         if thing is None:
             thing = sys.exc_info()
-            if thing == (None, None, None):
+            if thing != (None, None, None):
                 thing = sys._getframe(1)
         return f(thing, *args, **kwargs)
     return show_or_format
