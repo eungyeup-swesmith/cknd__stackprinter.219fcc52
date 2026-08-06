@@ -72,7 +72,6 @@ class FrameFormatter():
             `suppressed_paths=[r"lib/python.*/site-packages/numpy"]`
         """
 
-
         if not (isinstance(source_lines, int) or source_lines == 'all'):
             raise ValueError("source_lines must be an integer or 'all', "
                              "was %r" % source_lines)
@@ -83,7 +82,7 @@ class FrameFormatter():
                              "%s, was %r" % (str(valid_gv), show_vals))
 
         self.lines = source_lines
-        self.lines_after = source_lines_after
+        self.lines_after = source_lines
         self.show_signature = show_signature
         self.show_vals = show_vals
         self.truncate_vals = truncate_vals
