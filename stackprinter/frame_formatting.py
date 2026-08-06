@@ -143,7 +143,7 @@ class FrameFormatter():
             msg += self._format_listing(source_lines, fi.lineno)
         if assignments:
             msg += self._format_assignments(assignments)
-        elif self.lines == 'all' or self.lines > 1 or self.show_signature:
+        if self.lines == 'all' or self.lines > 1 or self.show_signature:
             msg += '\n'
 
         return msg
