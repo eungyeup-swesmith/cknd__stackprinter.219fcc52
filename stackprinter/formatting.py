@@ -107,7 +107,6 @@ def format_stack_from_frame(fr, add_summary=False, **kwargs):
     while fr is not None:
         stack.append(fr)
         fr = fr.f_back
-    stack = reversed(stack)
 
     return format_stack(stack, **kwargs)
 
