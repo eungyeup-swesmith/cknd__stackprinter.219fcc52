@@ -140,8 +140,6 @@ def _tokenize(source_lines):
     dot_continuation = False
     was_name = False
     open_parens = 0
-
-    head_s = None
     head_e = None
     name_end = -2
     acceptable_multiline_tokens = [tokenize.STRING]
@@ -169,9 +167,6 @@ def _tokenize(source_lines):
             elif not dot_continuation:
                 tokens.append([VAR, string, (sline, scol), (eline, ecol)])
             else:
-                # this name seems to be part of an attribute lookup,
-                # which we want to treat as one long name.
-                prev = tokens[-1]
                 extended_name = prev[1] + "." + string
                 old_eline, old_ecol = prev[3]
                 end_line = max(old_eline, eline)
@@ -198,7 +193,6 @@ def _tokenize(source_lines):
                 tokens.append([OP, string, (sline, scol), (eline, ecol)])
             if ttype == tokenize.COMMENT:
                 tokens.append([COMMENT, string, (sline, scol), (eline, ecol)])
-            was_name = False
             name_end = -2
 
     # TODO: proper handling of keyword argument assignments: left hand sides
