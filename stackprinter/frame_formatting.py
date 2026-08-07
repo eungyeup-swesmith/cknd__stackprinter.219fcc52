@@ -317,11 +317,11 @@ class ColorfulFrameFormatter(FrameFormatter):
                     line += bold_tp % snippet
                 elif ttype == sc.VAR:
                     if snippet not in colormap:
-                        line += default_tpl % snippet
-                    else:
                         hue, sat, val, bold = colormap[snippet]
                         var_tpl = get_ansi_tpl(hue, sat, val, bold)
                         line += var_tpl % snippet
+                    else:
+                        line += default_tpl % snippet
                 elif ttype == sc.CALL:
                     line += bold_tp % snippet
                 elif ttype == sc.COMMENT:
