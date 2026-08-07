@@ -79,12 +79,12 @@ def format_stack(frames, style='plaintext', source_lines=5,
         fi = ex.get_info(frame, suppressed_vars=suppressed_vars)
         is_boring = match(fi.filename, suppressed_paths)
         if is_boring:
+            formatter = verbose_formatter
+        else:
             if parent_is_boring:
                 formatter = minimal_formatter
             else:
                 formatter = reduced_formatter
-        else:
-            formatter = verbose_formatter
 
         parent_is_boring = is_boring
         frame_msgs.append(formatter(fi))
