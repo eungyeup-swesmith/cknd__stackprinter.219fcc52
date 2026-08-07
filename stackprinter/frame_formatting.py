@@ -84,7 +84,6 @@ class FrameFormatter():
 
         self.lines = source_lines
         self.lines_after = source_lines_after
-        self.show_signature = show_signature
         self.show_vals = show_vals
         self.truncate_vals = truncate_vals
         self.line_wrap = line_wrap
