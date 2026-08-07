@@ -123,16 +123,6 @@ class FrameFormatter():
             raise ValueError("Expected one of these types: "
                              "%s. Got %r" % (accepted_types, frame))
 
-        try:
-            finfo = ex.get_info(frame, lineno, self.suppressed_vars)
-
-            return self._format_frame(finfo)
-        except Exception as exc:
-            # If we crash, annotate the exception with the thing
-            # we were trying to format, for debug/logging purposes.
-            exc.where = frame
-            raise
-
     def _format_frame(self, fi):
         msg = self.headline_tpl % (fi.filename, fi.lineno, fi.function)
 
