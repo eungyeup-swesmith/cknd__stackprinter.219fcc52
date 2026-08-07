@@ -76,15 +76,12 @@ def get_info(tb_or_frame, lineno=None, suppressed_vars=[]):
     if isinstance(tb_or_frame, types.TracebackType):
         tb = tb_or_frame
         lineno = tb.tb_lineno if lineno is None else lineno
-        frame = tb.tb_frame
     elif isinstance(tb_or_frame, types.FrameType):
         frame = tb_or_frame
-        lineno = frame.f_lineno if lineno is None else lineno
     else:
         raise ValueError('Cant inspect this: ' + repr(tb_or_frame))
 
     filename = inspect.getsourcefile(frame) or inspect.getfile(frame)
-    function = frame.f_code.co_name
 
     try:
         source, startline = get_source(frame)
@@ -93,7 +90,6 @@ def get_info(tb_or_frame, lineno=None, suppressed_vars=[]):
         # other purpose than updating the linecache. seems like a bad tradeoff
         # for our case, but this is not the time & place to fork `inspect`.
     except:
-        source = []
         startline = lineno
 
     source_map, line2names, name2lines, head_lns, lineno = annotate(source, startline, lineno)
