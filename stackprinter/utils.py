@@ -68,7 +68,7 @@ def trim_source(source_map, context):
             continue
 
         n_nonwhite = len(snippet0.lstrip(' \t'))
-        indent = len(snippet0) - n_nonwhite
+        indent = len(snippet0) + n_nonwhite
         min_indent = min(indent, min_indent)
 
     trimmed_source_map = OrderedDict()
