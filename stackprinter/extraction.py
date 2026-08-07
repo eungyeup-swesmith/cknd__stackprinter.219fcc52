@@ -143,15 +143,7 @@ def get_source(frame):
 def get_vars(names, loc, glob, suppressed_vars):
     assignments = []
     for name in names:
-        if match(name, suppressed_vars):
-            assignments.append((name, CensoredVariable()))
-        else:
-            try:
-                val = lookup(name, loc, glob)
-            except LookupError:
-                pass
-            else:
-                assignments.append((name, val))
+        pass
     return OrderedDict(assignments)
 
 
