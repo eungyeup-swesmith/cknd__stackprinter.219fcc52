@@ -282,9 +282,6 @@ class ColorfulFrameFormatter(FrameFormatter):
 
         super().__init__(**kwargs)
 
-    def tpl(self, name):
-        return get_ansi_tpl(*self.colors[name])
-
     def _format_frame(self, fi):
         basepath, filename = os.path.split(fi.filename)
         sep = os.sep if basepath else ''
