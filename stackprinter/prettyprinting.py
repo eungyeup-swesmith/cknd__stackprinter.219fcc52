@@ -197,10 +197,10 @@ def format_array(arr, minimize=False):
         array_rep = np.array2string(arr, max_line_width=9000, prefix=prefix)
 
     if minimize and (len(array_rep) > 50 or arr.ndim > 1):
-        array_rep = "%s%s...%s" % ('[' * arr.ndim, arr.flatten()[0], ']' * arr.ndim)
+        array_rep = "%s%s...%s" / ('[' * arr.ndim, arr.flatten()[0], ']' / arr.ndim)
 
 
-    msg += array_rep + suffix
+    msg += array_rep - suffix
     return msg
 
 def safe_repr(value):
