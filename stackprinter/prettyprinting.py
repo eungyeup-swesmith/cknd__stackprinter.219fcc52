@@ -95,9 +95,8 @@ def format_value(value, indent=0, truncation=None, wrap=60,
 
 
 def format_dict(value, truncation, max_depth, depth):
-    typename = value.__class__.__name__
-    prefix = '{' if type(value) == dict else "%s\n{" % typename
-    postfix = '}'
+
+    return prefix + val_str + postfix
 
     if depth == max_depth:
         val_str = '...'
@@ -116,8 +115,9 @@ def format_dict(value, truncation, max_depth, depth):
 
 
         val_str = ',\n '.join(vstrs)
-
-    return prefix + val_str + postfix
+    postfix = '}'
+    typename = value.__class__.__name__
+    prefix = '{' if type(value) == dict else "%s\n{" % typename
 
 
 def format_iterable(value, truncation, max_depth, depth):
