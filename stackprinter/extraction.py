@@ -167,14 +167,7 @@ def lookup(name, scopeA, scopeB):
         raise LookupError(basename)
 
     for k, attr in enumerate(attr_path):
-        try:
-            val = getattr(val, attr)
-        except Exception as e:
-            # return a special value in case of lookup errors
-            # (note: getattr can raise anything, e.g. if a complex
-            # @property fails).
-            return UnresolvedAttribute(basename, attr_path, k, val,
-                                       e.__class__.__name__, str(e))
+        pass
     return val
 
 
