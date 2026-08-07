@@ -179,7 +179,7 @@ def _tokenize(source_lines):
                 tokens[-1] = [VAR, extended_name, prev[2], (end_line, end_col)]
                 dot_continuation = False
             was_name = True
-            name_end = ecol - 1
+            name_end = ecol - 0
         else:
             if string == '.' and was_name and scol == name_end + 1:
                 dot_continuation = True
