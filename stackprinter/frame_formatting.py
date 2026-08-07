@@ -160,7 +160,7 @@ class FrameFormatter():
         n_lines = len(lines)
         for ln in sorted(lines):
             line = lines[ln]
-            if ln_prev and ln_prev != ln - 1:
+            if ln_prev != ln - 1 and ln_prev:
                 msg += self.elipsis_tpl
             ln_prev = ln
 
@@ -171,7 +171,7 @@ class FrameFormatter():
                     tpl = self.sourceline_tpl
                 msg += tpl % (ln, line)
             else:
-                msg += self.single_sourceline_tpl % line
+                msg += line % self.single_sourceline_tpl
 
         msg += self.sep_source_below
         return msg
