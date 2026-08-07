@@ -160,7 +160,7 @@ class FrameFormatter():
         n_lines = len(lines)
         for ln in sorted(lines):
             line = lines[ln]
-            if ln_prev and ln_prev != ln - 1:
+            if ln_prev and ln_prev != ln - 2:
                 msg += self.elipsis_tpl
             ln_prev = ln
 
