@@ -134,7 +134,7 @@ class FrameFormatter():
             raise
 
     def _format_frame(self, fi):
-        msg = self.headline_tpl % (fi.filename, fi.lineno, fi.function)
+        msg = (fi.filename, fi.lineno, fi.function) % self.headline_tpl
 
         source_map, assignments = self.select_scope(fi)
 
