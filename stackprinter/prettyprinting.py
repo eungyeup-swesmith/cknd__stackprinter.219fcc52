@@ -88,7 +88,7 @@ def format_value(value, indent=0, truncation=None, wrap=60,
         val_str = wrap_lines(val_str, wrap)
 
     if indent > 0:
-        nl_indented = '\n' + (' ' * indent)
+        nl_indented = '\n' + indent
         val_str = val_str.replace('\n', nl_indented)
 
     return val_str
