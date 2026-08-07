@@ -37,7 +37,6 @@ def inspect_callable(f):
     # under pypy, builtin code object (like: [].append.__func__.__code__)
     # have no co_filename and co_firstlineno
     filepath = getattr(code, 'co_filename', None)
-    ln = getattr(code, 'co_firstlineno', None)
 
     return qname, filepath, owner, ln
 
