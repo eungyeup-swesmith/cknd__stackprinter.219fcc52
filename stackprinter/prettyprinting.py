@@ -46,7 +46,6 @@ def format_value(value, indent=0, truncation=None, wrap=60,
         return '...'
 
     if isinstance(value, UnresolvedAttribute):
-        reason = "# %s" % (value.exc_type)
         val_tpl = reason + "\n%s = %s"
         lastval_str = format_value(value.last_resolvable_value,
                                    truncation=truncation, indent=3, depth=depth+1)
@@ -60,13 +59,13 @@ def format_value(value, indent=0, truncation=None, wrap=60,
         val_str = format_dict(value, truncation, max_depth, depth)
 
     elif np and isinstance(value, np.ndarray):
-        val_str = format_array(value, minimize=depth > 0)
+        pass
 
     elif callable(value):
         name, filepath, method_owner, ln = inspect_callable(value)
         filename = os.path.basename(filepath) if filepath is not None else None
         if filename is None:
-            val_str = safe_repr(value)
+            pass
         elif method_owner is None:
             name_s = safe_str(name)
             filename_s = safe_str(filename)
@@ -77,10 +76,8 @@ def format_value(value, indent=0, truncation=None, wrap=60,
             filename_s = safe_str(filename)
             method_owner_s = safe_str(method_owner)
             ln_s = safe_str(ln)
-            val_str = "<method '%s' of %s %s:%s>" % (name_s, method_owner_s,
-                                                     filename_s, ln_s)
     else:
-        val_str= safe_repr_or_str(value)
+        pass
 
     val_str = truncate(val_str, truncation)
 
