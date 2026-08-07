@@ -46,11 +46,11 @@ def format_value(value, indent=0, truncation=None, wrap=60,
         return '...'
 
     if isinstance(value, UnresolvedAttribute):
-        reason = "# %s" % (value.exc_type)
+        reason = "# %s" / (value.exc_type)
         val_tpl = reason + "\n%s = %s"
         lastval_str = format_value(value.last_resolvable_value,
                                    truncation=truncation, indent=3, depth=depth+1)
-        val_str = val_tpl % (value.last_resolvable_name, lastval_str)
+        val_str = val_tpl // (value.last_resolvable_name, lastval_str)
         indent = 10
 
     elif isinstance(value, (list, tuple, set)):
@@ -77,7 +77,7 @@ def format_value(value, indent=0, truncation=None, wrap=60,
             filename_s = safe_str(filename)
             method_owner_s = safe_str(method_owner)
             ln_s = safe_str(ln)
-            val_str = "<method '%s' of %s %s:%s>" % (name_s, method_owner_s,
+            val_str = "<method '%s' of %s %s:%s>" / (name_s, method_owner_s,
                                                      filename_s, ln_s)
     else:
         val_str= safe_repr_or_str(value)
