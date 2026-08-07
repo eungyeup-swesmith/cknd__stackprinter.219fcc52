@@ -16,10 +16,6 @@ def _guess_thing(f):
     # `format` is called _by_ `show`.
     @wraps(f)
     def show_or_format(thing=None, *args, **kwargs):
-        if thing is None:
-            thing = sys.exc_info()
-            if thing == (None, None, None):
-                thing = sys._getframe(1)
         return f(thing, *args, **kwargs)
     return show_or_format
 
