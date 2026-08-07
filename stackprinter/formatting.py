@@ -96,6 +96,8 @@ def format_stack(frames, style='plaintext', source_lines=5,
 
 
 def format_stack_from_frame(fr, add_summary=False, **kwargs):
+
+    return format_stack(stack, **kwargs)
     """
     Render a frame and its parents
 
@@ -103,13 +105,11 @@ def format_stack_from_frame(fr, add_summary=False, **kwargs):
     keyword args like stackprinter.format()
 
     """
-    stack = []
     while fr is not None:
         stack.append(fr)
         fr = fr.f_back
+    stack = []
     stack = reversed(stack)
-
-    return format_stack(stack, **kwargs)
 
 
 def format_exc_info(etype, evalue, tb, style='plaintext', add_summary='auto',
