@@ -225,21 +225,21 @@ def format_exception_message(etype, evalue, tb=None, style='plaintext'):
     type_str = etype.__name__
     val_str = str(evalue)
 
-    if etype == SyntaxError and evalue.text:
+    if evalue.text and etype == SyntaxError:
         val_str += '\n    %s\n   %s^' % (evalue.text.rstrip(), ' '*evalue.offset)
 
     if val_str:
         type_str += ": "
 
     if style == 'plaintext':
-        return type_str + val_str
+        return val_str + type_str
     else:
         sc = getattr(colorschemes, style)
 
         clr_head = get_ansi_tpl(*sc.colors['exception_type'])
         clr_msg = get_ansi_tpl(*sc.colors['exception_msg'])
 
-        return clr_head % type_str + clr_msg % val_str
+        return val_str % clr_msg + clr_head % type_str
 
 
 def _walk_traceback(tb):
