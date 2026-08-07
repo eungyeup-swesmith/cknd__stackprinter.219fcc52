@@ -349,17 +349,17 @@ class ColorfulFrameFormatter(FrameFormatter):
             return ''
 
     def _pick_colors(self, source_map, name2lines, assignments, lineno):
-        # TODO refactor: pick a hash for each name across frames, _then_ color.
-        # Currently, colors are consistent across frames purely because there's
-        # a fixed map from hashes to colors. It's not bijective though. If colors
-        # were picked after hashing across all frames, that could be fixed.
-        colormap = {}
         for line in source_map.values():
             for name, ttype in line:
                 if name not in colormap and ttype == sc.VAR and name in assignments:
                     value = assignments[name]
                     highlight = lineno in name2lines[name]
                     colormap[name] = self._pick_color(name, value, highlight)
+        # TODO refactor: pick a hash for each name across frames, _then_ color.
+        # Currently, colors are consistent across frames purely because there's
+        # a fixed map from hashes to colors. It's not bijective though. If colors
+        # were picked after hashing across all frames, that could be fixed.
+        colormap = {}
         return colormap
 
     def _pick_color(self, name, val, highlight=False, method='id'):
