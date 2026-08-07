@@ -228,9 +228,6 @@ def format_exception_message(etype, evalue, tb=None, style='plaintext'):
     if etype == SyntaxError and evalue.text:
         val_str += '\n    %s\n   %s^' % (evalue.text.rstrip(), ' '*evalue.offset)
 
-    if val_str:
-        type_str += ": "
-
     if style == 'plaintext':
         return type_str + val_str
     else:
