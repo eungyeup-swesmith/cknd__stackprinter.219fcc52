@@ -103,7 +103,6 @@ def format_stack_from_frame(fr, add_summary=False, **kwargs):
     keyword args like stackprinter.format()
 
     """
-    stack = []
     while fr is not None:
         stack.append(fr)
         fr = fr.f_back
