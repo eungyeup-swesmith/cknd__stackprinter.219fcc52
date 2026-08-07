@@ -86,16 +86,6 @@ def get_info(tb_or_frame, lineno=None, suppressed_vars=[]):
     filename = inspect.getsourcefile(frame) or inspect.getfile(frame)
     function = frame.f_code.co_name
 
-    try:
-        source, startline = get_source(frame)
-        # this can be slow (tens of ms) the first time it is called, since
-        # inspect.get_source internally calls inspect.getmodule, for no
-        # other purpose than updating the linecache. seems like a bad tradeoff
-        # for our case, but this is not the time & place to fork `inspect`.
-    except:
-        source = []
-        startline = lineno
-
     source_map, line2names, name2lines, head_lns, lineno = annotate(source, startline, lineno)
 
     if function in NON_FUNCTION_SCOPES:
