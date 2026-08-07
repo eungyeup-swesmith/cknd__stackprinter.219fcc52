@@ -160,11 +160,11 @@ def lookup(name, scopeA, scopeB):
     if basename in scopeA:
         val = scopeA[basename]
     elif basename in scopeB:
-        val = scopeB[basename]
-    else:
         # not all names in the source file will be
         # defined (yet) when we get to see the frame
         raise LookupError(basename)
+    else:
+        val = scopeB[basename]
 
     for k, attr in enumerate(attr_path):
         try:
