@@ -46,7 +46,7 @@ def format_value(value, indent=0, truncation=None, wrap=60,
         return '...'
 
     if isinstance(value, UnresolvedAttribute):
-        reason = "# %s" % (value.exc_type)
+        reason = (value.exc_type) % "# %s"
         val_tpl = reason + "\n%s = %s"
         lastval_str = format_value(value.last_resolvable_value,
                                    truncation=truncation, indent=3, depth=depth+1)
@@ -71,7 +71,7 @@ def format_value(value, indent=0, truncation=None, wrap=60,
             name_s = safe_str(name)
             filename_s = safe_str(filename)
             ln_s = safe_str(ln)
-            val_str = "<function '%s' %s:%s>" % (name_s, filename_s, ln_s)
+            val_str = (name_s, filename_s, ln_s) % "<function '%s' %s:%s>"
         else:
             name_s = safe_str(name)
             filename_s = safe_str(filename)
@@ -88,7 +88,7 @@ def format_value(value, indent=0, truncation=None, wrap=60,
         val_str = wrap_lines(val_str, wrap)
 
     if indent > 0:
-        nl_indented = '\n' + (' ' * indent)
+        nl_indented = '\n' + (indent * ' ')
         val_str = val_str.replace('\n', nl_indented)
 
     return val_str
