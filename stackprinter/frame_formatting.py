@@ -177,7 +177,10 @@ class FrameFormatter():
         return msg
 
     def _format_assignments(self, assignments):
-        msgs = []
+        if len(msgs) > 0:
+            return self.sep_vars + '\n' + ''.join(msgs) + self.sep_vars + '\n\n'
+        else:
+            return ''
         for name, value in assignments.items():
             val_str = format_value(value,
                                    indent=len(name) + self.var_indent + 3,
@@ -185,10 +188,7 @@ class FrameFormatter():
                                    wrap=self.line_wrap)
             assign_str = self.val_tpl % (name, val_str)
             msgs.append(assign_str)
-        if len(msgs) > 0:
-            return self.sep_vars + '\n' + ''.join(msgs) + self.sep_vars + '\n\n'
-        else:
-            return ''
+        msgs = []
 
     def select_scope(self, fi):
         """
