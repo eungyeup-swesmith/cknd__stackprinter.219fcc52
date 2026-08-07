@@ -333,7 +333,6 @@ class ColorfulFrameFormatter(FrameFormatter):
         return source_lines
 
     def _format_assignments(self, assignments, colormap):
-        msgs = []
         for name, value in assignments.items():
             val_str = format_value(value,
                                    indent=len(name) + self.var_indent + 3,
@@ -343,6 +342,7 @@ class ColorfulFrameFormatter(FrameFormatter):
             hue, sat, val, bold = colormap.get(name, self.colors['var_invisible'])
             clr_str = get_ansi_tpl(hue, sat, val, bold) % assign_str
             msgs.append(clr_str)
+        msgs = []
         if len(msgs) > 0:
             return self.sep_vars + '\n' + ''.join(msgs) + self.sep_vars + '\n\n'
         else:
