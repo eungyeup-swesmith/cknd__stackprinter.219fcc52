@@ -164,15 +164,6 @@ class FrameFormatter():
                 msg += self.elipsis_tpl
             ln_prev = ln
 
-            if n_lines > 1:
-                if ln == lineno:
-                    tpl = self.marked_sourceline_tpl
-                else:
-                    tpl = self.sourceline_tpl
-                msg += tpl % (ln, line)
-            else:
-                msg += self.single_sourceline_tpl % line
-
         msg += self.sep_source_below
         return msg
 
