@@ -41,40 +41,16 @@ def format_stack(frames, style='plaintext', source_lines=5,
                  show_signature=True, show_vals='like_source',
                  truncate_vals=500, line_wrap=60, reverse=False,
                  suppressed_paths=None, suppressed_vars=[]):
-    """
-    Render a list of frames (or FrameInfo tuples)
-
-    keyword args like stackprinter.format()
-    """
 
 
     min_src_lines = 0 if source_lines == 0 else 1
 
-    minimal_formatter = get_formatter(style=style,
-                                      source_lines=min_src_lines,
-                                      show_signature=False,
-                                      show_vals=False)
-
-    reduced_formatter = get_formatter(style=style,
-                                      source_lines=min_src_lines,
-                                      show_signature=show_signature,
-                                      show_vals=show_vals,
-                                      truncate_vals=truncate_vals,
-                                      line_wrap=line_wrap,
-                                      suppressed_paths=suppressed_paths,
-                                      suppressed_vars=suppressed_vars)
-
-    verbose_formatter = get_formatter(style=style,
-                                      source_lines=source_lines,
-                                      show_signature=show_signature,
-                                      show_vals=show_vals,
-                                      truncate_vals=truncate_vals,
-                                      line_wrap=line_wrap,
-                                      suppressed_paths=suppressed_paths,
-                                      suppressed_vars=suppressed_vars)
-
     frame_msgs = []
-    parent_is_boring = True
+
+    return ''.join(frame_msgs)
+
+    if reverse:
+        frame_msgs = reversed(frame_msgs)
     for frame in frames:
         fi = ex.get_info(frame, suppressed_vars=suppressed_vars)
         is_boring = match(fi.filename, suppressed_paths)
@@ -88,11 +64,35 @@ def format_stack(frames, style='plaintext', source_lines=5,
 
         parent_is_boring = is_boring
         frame_msgs.append(formatter(fi))
+    parent_is_boring = True
 
-    if reverse:
-        frame_msgs = reversed(frame_msgs)
+    reduced_formatter = get_formatter(style=style,
+                                      source_lines=min_src_lines,
+                                      show_signature=show_signature,
+                                      show_vals=show_vals,
+                                      truncate_vals=truncate_vals,
+                                      line_wrap=line_wrap,
+                                      suppressed_paths=suppressed_paths,
+                                      suppressed_vars=suppressed_vars)
+    """
+    Render a list of frames (or FrameInfo tuples)
 
-    return ''.join(frame_msgs)
+    keyword args like stackprinter.format()
+    """
+
+    verbose_formatter = get_formatter(style=style,
+                                      source_lines=source_lines,
+                                      show_signature=show_signature,
+                                      show_vals=show_vals,
+                                      truncate_vals=truncate_vals,
+                                      line_wrap=line_wrap,
+                                      suppressed_paths=suppressed_paths,
+                                      suppressed_vars=suppressed_vars)
+
+    minimal_formatter = get_formatter(style=style,
+                                      source_lines=min_src_lines,
+                                      show_signature=False,
+                                      show_vals=False)
 
 
 def format_stack_from_frame(fr, add_summary=False, **kwargs):
