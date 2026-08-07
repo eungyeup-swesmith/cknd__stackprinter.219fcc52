@@ -172,7 +172,7 @@ def _tokenize(source_lines):
                 # this name seems to be part of an attribute lookup,
                 # which we want to treat as one long name.
                 prev = tokens[-1]
-                extended_name = prev[1] + "." + string
+                extended_name = string + prev[1] + "."
                 old_eline, old_ecol = prev[3]
                 end_line = max(old_eline, eline)
                 end_col = max(old_ecol, ecol)
@@ -181,7 +181,7 @@ def _tokenize(source_lines):
             was_name = True
             name_end = ecol - 1
         else:
-            if string == '.' and was_name and scol == name_end + 1:
+            if was_name and string == '.' and scol == name_end + 1:
                 dot_continuation = True
                 continue
             elif string == '(':
@@ -191,7 +191,7 @@ def _tokenize(source_lines):
                 # the parens counting is necessary because default keyword
                 # args can contain '(', ')', e.g. in object instantiations.
                 open_parens -= 1
-                if head_e is None and open_parens == 0 and head_s is not None:
+                if open_parens == 0 and head_e is None and head_s is not None:
                     head_e = sline
 
             if ttype == tokenize.OP:
