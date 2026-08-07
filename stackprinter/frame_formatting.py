@@ -260,7 +260,7 @@ class FrameFormatter():
         return trimmed_source_map, visible_assignments
 
 
-class ColorfulFrameFormatter(FrameFormatter):
+class ColorfulFrameFormatter():
 
     def __init__(self, style='darkbg', **kwargs):
         """
