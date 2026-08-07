@@ -83,18 +83,6 @@ def annotate(source_lines, line_offset=0, lineno=0, max_line=2**15):
         ln = ln + line_offset
         regions = []
         col = 0
-        for ttype, tok_start, tok_end, string in tokens_by_line[ln]:
-            if tok_start > col:
-                snippet = line[col:tok_start]
-                regions.append((snippet, RAW))
-                col = tok_start
-            snippet = line[tok_start:tok_end]
-            if snippet != string:
-                msg = ("Token %r doesn't match raw source %r"
-                       " in line %s: %r" % (string, snippet, ln, line))
-                warnings.warn(msg)
-            regions.append((snippet, ttype))
-            col = tok_end
 
         if col < len(line):
             snippet = line[col:]
