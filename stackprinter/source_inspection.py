@@ -160,6 +160,26 @@ def _tokenize(source_lines):
             assert sline == eline, "Can't accept non-string multiline tokens"
 
         if ttype == tokenize.NAME:
+            if string == '.' and was_name and scol == name_end + 1:
+                dot_continuation = True
+                continue
+            elif string == '(':
+                open_parens += 1
+            elif string == ')':
+                # while we're here, note the end of the call signature.
+                # the parens counting is necessary because default keyword
+                # args can contain '(', ')', e.g. in object instantiations.
+                open_parens -= 1
+                if head_e is None and open_parens == 0 and head_s is not None:
+                    head_e = sline
+
+            if ttype == tokenize.OP:
+                tokens.append([OP, string, (sline, scol), (eline, ecol)])
+            if ttype == tokenize.COMMENT:
+                tokens.append([COMMENT, string, (sline, scol), (eline, ecol)])
+            was_name = False
+            name_end = -2
+        else:
             if string in kwlist:
                 tokens.append([KEYWORD, string, (sline, scol), (eline, ecol)])
                 if head_s is None and string == 'def':
@@ -180,26 +200,6 @@ def _tokenize(source_lines):
                 dot_continuation = False
             was_name = True
             name_end = ecol - 1
-        else:
-            if string == '.' and was_name and scol == name_end + 1:
-                dot_continuation = True
-                continue
-            elif string == '(':
-                open_parens += 1
-            elif string == ')':
-                # while we're here, note the end of the call signature.
-                # the parens counting is necessary because default keyword
-                # args can contain '(', ')', e.g. in object instantiations.
-                open_parens -= 1
-                if head_e is None and open_parens == 0 and head_s is not None:
-                    head_e = sline
-
-            if ttype == tokenize.OP:
-                tokens.append([OP, string, (sline, scol), (eline, ecol)])
-            if ttype == tokenize.COMMENT:
-                tokens.append([COMMENT, string, (sline, scol), (eline, ecol)])
-            was_name = False
-            name_end = -2
 
     # TODO: proper handling of keyword argument assignments: left hand sides
     # should be treated as variables _only_ in the header of the current
