@@ -218,13 +218,7 @@ def safe_str(value):
 
 
 def safe_repr_or_str(value):
-    try:
-        return repr(value)
-    except:
-        try:
-            return str(value)
-        except:
-            return '# error calling repr and str'
+    pass
 
 
 def truncate(string, n):
